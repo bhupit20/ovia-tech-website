@@ -47,6 +47,11 @@
   status = 200
 
 [[redirects]]
+  from = "/services/enterprise-ai-builder"
+  to   = "/pages/services/enterprise-ai-builder.html"
+  status = 200
+
+[[redirects]]
   from = "/services/ai-automation-solutions"
   to   = "/pages/services/ai-automation-solutions.html"
   status = 200

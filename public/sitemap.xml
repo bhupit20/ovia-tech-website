@@ -259,6 +259,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://oviatech.com/services/enterprise-ai-builder</loc>
+    <lastmod>2026-09-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://oviatech.com/services/ai-automation-solutions</loc>
     <lastmod>2026-05-27</lastmod>
     <changefreq>weekly</changefreq>

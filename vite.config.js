@@ -59,6 +59,7 @@ const serviceRouteRewrites = {
   "/services/custom-software-development": "/pages/services/custom-software-development.html",
   "/services/ui-ux-design": "/pages/services/ui-ux-design.html",
   "/services/seo-services": "/pages/services/seo-services.html",
+  "/services/enterprise-ai-builder": "/pages/services/enterprise-ai-builder.html",
   "/services/ai-automation-solutions": "/pages/services/ai-automation-solutions.html",
   "/services/api-system-integrations": "/pages/services/api-system-integrations.html",
   "/services/maintenance-support": "/pages/services/maintenance-support.html"
@@ -153,6 +154,7 @@ export default defineConfig({
         serviceCustomSoftwareDevelopment: resolve(__dirname, "pages/services/custom-software-development.html"),
         serviceUiUxDesign: resolve(__dirname, "pages/services/ui-ux-design.html"),
         serviceSeoServices: resolve(__dirname, "pages/services/seo-services.html"),
+        serviceEnterpriseAiBuilder: resolve(__dirname, "pages/services/enterprise-ai-builder.html"),
         serviceAiAutomationSolutions: resolve(__dirname, "pages/services/ai-automation-solutions.html"),
         serviceApiSystemIntegrations: resolve(__dirname, "pages/services/api-system-integrations.html"),
         serviceMaintenanceSupport: resolve(__dirname, "pages/services/maintenance-support.html"),
