@@ -73,6 +73,8 @@ $text = "New Lead from Ovia Tech Chatbot\n\n"
     . "Phone: " . ($phone !== '' ? $phone : 'Not provided') . "\n"
     . "Project: " . ($project !== '' ? $project : 'Not provided') . "\n";
 
+save_submission('lead', $payload);
+
 $sent = send_resend_email([
     'from' => $from,
     'to' => $recipients,
@@ -101,7 +103,8 @@ function sanitize_header(string $value): string {
 function send_resend_email(array $payload): array {
     $apiKey = getenv('RESEND_API_KEY');
     if (!$apiKey) {
-        return ['ok' => false, 'detail' => 'RESEND_API_KEY environment variable is not set'];
+        $viaScript = send_apps_script_email($payload);
+        return $viaScript ?? send_local_mail($payload);
     }
 
     $ch = curl_init('https://api.resend.com/emails');
@@ -123,6 +126,92 @@ function send_resend_email(array $payload): array {
 
     if ($response !== false && $status >= 200 && $status < 300) {
         return ['ok' => true, 'detail' => $response];
+    }
+
+    return ['ok' => false, 'detail' => $error !== '' ? $error : (string)$response];
+}
+
+// Fallback when no Resend key is configured: send via the host's sendmail.
+function send_local_mail(array $payload): array {
+    $boundary = 'b' . bin2hex(random_bytes(12));
+    $fromAddress = 'leads@oviatech.com';
+    if (preg_match('/<([^>]+)>/', $payload['from'], $m)) {
+        $fromAddress = $m[1];
+    }
+
+    $headers = implode("\r\n", [
+        'From: ' . sanitize_header($payload['from']),
+        'Reply-To: ' . sanitize_header($payload['reply_to']),
+        'MIME-Version: 1.0',
+        'Content-Type: multipart/alternative; boundary="' . $boundary . '"',
+    ]);
+
+    $body = "--{$boundary}\r\n"
+        . "Content-Type: text/plain; charset=UTF-8\r\n"
+        . "Content-Transfer-Encoding: base64\r\n\r\n"
+        . chunk_split(base64_encode($payload['text']))
+        . "--{$boundary}\r\n"
+        . "Content-Type: text/html; charset=UTF-8\r\n"
+        . "Content-Transfer-Encoding: base64\r\n\r\n"
+        . chunk_split(base64_encode($payload['html']))
+        . "--{$boundary}--\r\n";
+
+    $subject = '=?UTF-8?B?' . base64_encode(sanitize_header($payload['subject'])) . '?=';
+    $ok = mail(implode(', ', $payload['to']), $subject, $body, $headers, '-f' . $fromAddress);
+
+    return ['ok' => $ok, 'detail' => $ok ? 'sent via mail()' : 'mail() failed'];
+}
+
+// Keep a copy of every submission outside the web root so nothing is lost if email fails.
+function save_submission(string $kind, array $payload): void {
+    $dir = dirname(__DIR__, 2) . '/form-submissions';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0700, true);
+    }
+    $entry = [
+        'time' => date('c'),
+        'type' => $kind,
+        'ip' => $_SERVER['REMOTE_ADDR'] ?? '',
+        'data' => $payload,
+    ];
+    @file_put_contents($dir . '/submissions.jsonl', json_encode($entry, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
+}
+
+// Send through a Google Apps Script web app (configured in ~/ovia-mail-config.php,
+// outside the web root). Returns null when not configured so the caller can fall back.
+function send_apps_script_email(array $payload): ?array {
+    $configFile = dirname(__DIR__, 2) . '/ovia-mail-config.php';
+    if (!is_file($configFile)) {
+        return null;
+    }
+    $config = require $configFile;
+    if (empty($config['apps_script_url']) || empty($config['apps_script_secret'])) {
+        return null;
+    }
+
+    $ch = curl_init($config['apps_script_url']);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+        CURLOPT_POSTFIELDS => json_encode([
+            'secret' => $config['apps_script_secret'],
+            'subject' => $payload['subject'],
+            'html' => $payload['html'],
+            'text' => $payload['text'],
+            'replyTo' => $payload['reply_to'],
+        ]),
+        CURLOPT_TIMEOUT => 20,
+    ]);
+
+    $response = curl_exec($ch);
+    $error = curl_error($ch);
+    curl_close($ch);
+
+    $result = is_string($response) ? json_decode($response, true) : null;
+    if (is_array($result) && !empty($result['ok'])) {
+        return ['ok' => true, 'detail' => 'sent via Apps Script'];
     }
 
     return ['ok' => false, 'detail' => $error !== '' ? $error : (string)$response];
