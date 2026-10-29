@@ -5147,6 +5147,36 @@ select option { background: #0a1022; }
   --thumb-accent-2: #ddd6fe;
 }
 
+.thumb-ai-agents {
+  --thumb-bg: linear-gradient(135deg, #1e1b4b 0%, #4338ca 50%, #22d3ee 100%);
+  --thumb-accent: #818cf8;
+  --thumb-accent-2: #a5f3fc;
+}
+
+.thumb-ai-voice {
+  --thumb-bg: linear-gradient(135deg, #042f2e 0%, #0f766e 50%, #5eead4 100%);
+  --thumb-accent: #2dd4bf;
+  --thumb-accent-2: #ccfbf1;
+}
+
+.thumb-zero-click {
+  --thumb-bg: linear-gradient(135deg, #172554 0%, #1d4ed8 50%, #fbbf24 100%);
+  --thumb-accent: #60a5fa;
+  --thumb-accent-2: #fde68a;
+}
+
+.thumb-security {
+  --thumb-bg: linear-gradient(135deg, #1c1917 0%, #b91c1c 50%, #fca5a5 100%);
+  --thumb-accent: #f87171;
+  --thumb-accent-2: #fecaca;
+}
+
+.thumb-passkeys {
+  --thumb-bg: linear-gradient(135deg, #14532d 0%, #16a34a 50%, #a3e635 100%);
+  --thumb-accent: #4ade80;
+  --thumb-accent-2: #d9f99d;
+}
+
 .thumb-halifax-redesign {
   --thumb-bg: linear-gradient(135deg, #431407 0%, #c2410c 50%, #fdba74 100%);
   --thumb-accent: #fb923c;
