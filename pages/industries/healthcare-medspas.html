@@ -26,7 +26,9 @@
  <meta name="twitter:description" content="Healthcare and med spa website design and patient growth solutions from Ovia Tech. AI-powered booking, patient communication, and SEO/GEO/AEO built to fill more appointments." />
  <link rel="preconnect" href="https://fonts.googleapis.com" />
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
- <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+ <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" />
+ <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+ <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
  <link rel="stylesheet" href="/src/styles.css" />
 
  <script type="application/ld+json">
@@ -164,6 +166,7 @@
   .sch-hero h1 em{font-style:normal;color:transparent;background:linear-gradient(118deg,#fb923c,var(--blue) 50%,var(--violet));background-clip:text;-webkit-background-clip:text;}
   .sch-hero-sub{margin:22px 0 0;max-width:500px;font-size:clamp(16px,1.6vw,18.5px);line-height:1.7;color:rgba(232,242,255,.82);}
   .sch-hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;}
+  .sch-hero-note{margin:14px 0 0;font-size:12.5px;font-weight:700;color:rgba(232,242,255,.72);}
   .sch-hero-microline{margin:16px 0 0;font-size:13px;font-weight:700;color:rgba(232,242,255,.55);}
 
   .sch-float{position:absolute;z-index:3;padding:14px 18px;border-radius:16px;background:rgba(13,22,44,.6);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);box-shadow:0 22px 50px rgba(0,0,0,.4);animation:sch-float 6.5s ease-in-out infinite;}
@@ -233,7 +236,7 @@
   .sch-persona-panel .sch-pain{padding-right:24px;border-right:1px solid var(--light-border);}
   .sch-persona-panel .sch-win{padding-left:4px;}
   .sch-persona-tag{display:inline-block;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:var(--blue);margin-bottom:12px;}
-  .sch-persona-panel h4{margin:0 0 10px;font-size:19px;font-weight:800;color:var(--light-text);}
+  .sch-persona-panel h3{margin:0 0 10px;font-size:19px;font-weight:800;color:var(--light-text);}
   .sch-persona-panel p{margin:0;color:var(--light-muted);font-size:15px;line-height:1.7;}
   @media (max-width:720px){
     .sch-persona-panel{padding:30px;}
@@ -257,7 +260,7 @@
   .sch-compare-new{background:linear-gradient(150deg,#0d1530,#141b33 60%,#1a1440);color:#fff;clip-path:inset(0 0 0 50%);transition:clip-path 60ms linear;}
   .sch-compare-new .sch-mock-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;margin-bottom:16px;width:fit-content;}
   .sch-compare-new .sch-mock-badge i{width:7px;height:7px;border-radius:99px;background:var(--lime);}
-  .sch-compare-new h4{margin:0 0 12px;font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.5px;}
+  .sch-compare-new h3{margin:0 0 12px;font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.5px;}
   .sch-compare-new .sch-mock-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
   .sch-compare-new .sch-mock-chips span{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);font-size:11px;font-weight:700;}
   .sch-compare-new .sch-mock-tag{position:absolute;top:18px;right:18px;font-size:11px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.75);background:rgba(255,255,255,.08);padding:6px 12px;border-radius:99px;}
@@ -274,7 +277,7 @@
   .sch-journey-track::before{content:"";position:absolute;top:19px;left:4%;right:4%;height:2px;background:var(--light-border);}
   .sch-journey-step{position:relative;text-align:center;padding:0 6px;}
   .sch-journey-dot{position:relative;z-index:2;width:40px;height:40px;margin:0 auto 18px;border-radius:99px;background:var(--light-card);border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.06);}
-  .sch-journey-step h4{margin:0 0 8px;font-size:14.5px;font-weight:800;color:var(--light-text);}
+  .sch-journey-step h3{margin:0 0 8px;font-size:14.5px;font-weight:800;color:var(--light-text);}
   .sch-journey-step p{margin:0;font-size:12.5px;color:var(--light-muted);line-height:1.55;}
   @media (max-width:860px){
     .sch-journey-track{display:flex;overflow-x:auto;gap:0;padding-bottom:14px;scroll-snap-type:x proximity;}
@@ -416,6 +419,7 @@
         <a class="button primary" href="/pages/contact">Book Your Growth Strategy Call</a>
         <a class="button secondary" href="#sch-journey">See The Patient Journey</a>
       </div>
+      <p class="sch-hero-note">Hero dashboard figures are illustrative examples.</p>
       <p class="sch-hero-microline">Free 20-minute scope call. No obligation. Reply within 24 hours.</p>
     </div>
   </div>
@@ -450,20 +454,20 @@
     </div>
     <div class="sch-persona-panels reveal delay-1">
       <div class="sch-persona-panel active" data-persona-panel="head">
-        <div class="sch-pain"><span class="sch-persona-tag">The pain</span><h4>Your partners ask why new patient volume is flat.</h4><p>You know the care you provide is excellent. But the website and digital presence don't reflect the practice you actually run, and that gap lands on your desk.</p></div>
-        <div class="sch-win"><span class="sch-persona-tag">What changes</span><h4>A digital presence that matches your reputation.</h4><p>Modern branding, a redesigned website, and analytics that show exactly where new patient growth is coming from.</p></div>
+        <div class="sch-pain"><span class="sch-persona-tag">The pain</span><h3>Your partners ask why new patient volume is flat.</h3><p>You know the care you provide is excellent. But the website and digital presence don't reflect the practice you actually run, and that gap lands on your desk.</p></div>
+        <div class="sch-win"><span class="sch-persona-tag">What changes</span><h3>A digital presence that matches your reputation.</h3><p>Modern branding, a redesigned website, and analytics that show exactly where new patient growth is coming from.</p></div>
       </div>
       <div class="sch-persona-panel" data-persona-panel="admissions">
-        <div class="sch-pain"><span class="sch-persona-tag">The pain</span><h4>Every inquiry becomes a manual task.</h4><p>Phone tag, re-typed emails, and a paper-driven intake process that slows down the exact patients who were ready to book.</p></div>
-        <div class="sch-win"><span class="sch-persona-tag">What changes</span><h4>Booking that runs itself between touchpoints.</h4><p>Online scheduling, automated reminders, and intake forms that route, track, and confirm every appointment automatically.</p></div>
+        <div class="sch-pain"><span class="sch-persona-tag">The pain</span><h3>Every inquiry becomes a manual task.</h3><p>Phone tag, re-typed emails, and a paper-driven intake process that slows down the exact patients who were ready to book.</p></div>
+        <div class="sch-win"><span class="sch-persona-tag">What changes</span><h3>Booking that runs itself between touchpoints.</h3><p>Online scheduling, automated reminders, and intake forms that route, track, and confirm every appointment automatically.</p></div>
       </div>
       <div class="sch-persona-panel" data-persona-panel="marketing">
-        <div class="sch-pain"><span class="sch-persona-tag">The pain</span><h4>You're invisible where patients actually search.</h4><p>Your practice ranks nowhere on Google, and increasingly, AI tools like ChatGPT don't know you exist either.</p></div>
-        <div class="sch-win"><span class="sch-persona-tag">What changes</span><h4>Found on search engines and AI assistants alike.</h4><p>Local SEO, GEO, and AEO content structure, plus a CMS or WordPress build your team can actually manage without a developer.</p></div>
+        <div class="sch-pain"><span class="sch-persona-tag">The pain</span><h3>You're invisible where patients actually search.</h3><p>Your practice ranks nowhere on Google, and increasingly, AI tools like ChatGPT don't know you exist either.</p></div>
+        <div class="sch-win"><span class="sch-persona-tag">What changes</span><h3>Found on search engines and AI assistants alike.</h3><p>Local SEO, GEO, and AEO content structure, plus a CMS or WordPress build your team can actually manage without a developer.</p></div>
       </div>
       <div class="sch-persona-panel" data-persona-panel="ops">
-        <div class="sch-pain"><span class="sch-persona-tag">The pain</span><h4>Every system talks past every other system.</h4><p>Your EHR, your website, and your booking tools don't share data, so staff re-enter the same information three times over.</p></div>
-        <div class="sch-win"><span class="sch-persona-tag">What changes</span><h4>One connected stack, not five disconnected tools.</h4><p>Patient portal integrations, a mobile app, and ongoing maintenance and support so nothing breaks quietly.</p></div>
+        <div class="sch-pain"><span class="sch-persona-tag">The pain</span><h3>Every system talks past every other system.</h3><p>Your EHR, your website, and your booking tools don't share data, so staff re-enter the same information three times over.</p></div>
+        <div class="sch-win"><span class="sch-persona-tag">What changes</span><h3>One connected stack, not five disconnected tools.</h3><p>Patient portal integrations, a mobile app, and ongoing maintenance and support so nothing breaks quietly.</p></div>
       </div>
     </div>
   </div>
@@ -489,7 +493,7 @@
       <div class="sch-compare-pane sch-compare-new" data-compare-new>
         <span class="sch-mock-tag">After</span>
         <span class="sch-mock-badge"><i></i>Now Accepting New Patients</span>
-        <h4>Turn website visitors into booked appointments.</h4>
+        <h3>Turn website visitors into booked appointments.</h3>
         <div class="sch-mock-chips">
           <span>AI Chatbot</span>
           <span>Online Booking</span>
@@ -512,12 +516,12 @@
   </div>
   <div class="container">
     <div class="sch-journey-track reveal delay-1">
-      <div class="sch-journey-step"><div class="sch-journey-dot">1</div><h4>Discover</h4><p>Local SEO, GEO, and AI-search optimization get your practice found first.</p></div>
-      <div class="sch-journey-step"><div class="sch-journey-dot">2</div><h4>Inquire</h4><p>An AI chatbot and online forms answer questions day or night.</p></div>
-      <div class="sch-journey-step"><div class="sch-journey-dot">3</div><h4>Book</h4><p>Online scheduling integration replaces phone tag entirely.</p></div>
-      <div class="sch-journey-step"><div class="sch-journey-dot">4</div><h4>Visit</h4><p>Reminders and confirmations cut no-shows before they happen.</p></div>
-      <div class="sch-journey-step"><div class="sch-journey-dot">5</div><h4>Treat</h4><p>Patient portal and intake forms speed up every visit.</p></div>
-      <div class="sch-journey-step"><div class="sch-journey-dot">6</div><h4>Return</h4><p>Follow-up communication and loyalty content bring patients back.</p></div>
+      <div class="sch-journey-step"><div class="sch-journey-dot">1</div><h3>Discover</h3><p>Local SEO, GEO, and AI-search optimization get your practice found first.</p></div>
+      <div class="sch-journey-step"><div class="sch-journey-dot">2</div><h3>Inquire</h3><p>An AI chatbot and online forms answer questions day or night.</p></div>
+      <div class="sch-journey-step"><div class="sch-journey-dot">3</div><h3>Book</h3><p>Online scheduling integration replaces phone tag entirely.</p></div>
+      <div class="sch-journey-step"><div class="sch-journey-dot">4</div><h3>Visit</h3><p>Reminders and confirmations cut no-shows before they happen.</p></div>
+      <div class="sch-journey-step"><div class="sch-journey-dot">5</div><h3>Treat</h3><p>Patient portal and intake forms speed up every visit.</p></div>
+      <div class="sch-journey-step"><div class="sch-journey-dot">6</div><h3>Return</h3><p>Follow-up communication and loyalty content bring patients back.</p></div>
     </div>
   </div>
 </section>
@@ -797,7 +801,7 @@
   </div>
   <div class="container footer-bottom">
     <span>© 2026 Ovia Tech. All rights reserved.</span>
-    <span>Built for secure, scalable global delivery.</span>
+    <span class="footer-contact"><span>1881 Brunswick St, Halifax, NS B3J 3L8, Canada</span><a href="tel:+17824465923">+1 782 446 5923</a></span>
   </div>
 </footer>
 

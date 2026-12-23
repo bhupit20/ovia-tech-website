@@ -25,7 +25,9 @@
  <meta name="twitter:description" content="Search engine optimization for Halifax businesses that want to rank higher in local Google search and generate more organic leads." />
  <link rel="preconnect" href="https://fonts.googleapis.com" />
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
- <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+ <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" />
+ <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+ <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
  <link rel="stylesheet" href="/src/styles.css" />
  <script type="application/ld+json">
 {
@@ -208,7 +210,7 @@
   .lp-persona-panel .lp-pain{padding-right:24px;border-right:1px solid var(--light-border);}
   .lp-persona-panel .lp-win{padding-left:4px;}
   .lp-persona-tag{display:inline-block;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:var(--blue);margin-bottom:12px;}
-  .lp-persona-panel h4{margin:0 0 10px;font-size:19px;font-weight:800;color:var(--light-text);}
+  .lp-persona-panel h3{margin:0 0 10px;font-size:19px;font-weight:800;color:var(--light-text);}
   .lp-persona-panel p{margin:0;color:var(--light-muted);font-size:15px;line-height:1.7;}
   @media (max-width:720px){
     .lp-persona-panel{padding:30px;}
@@ -232,7 +234,7 @@
   .lp-compare-new{background:linear-gradient(150deg,#0d1530,#141b33 60%,#1a1440);color:#fff;clip-path:inset(0 0 0 50%);transition:clip-path 60ms linear;}
   .lp-compare-new .lp-mock-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;margin-bottom:16px;width:fit-content;}
   .lp-compare-new .lp-mock-badge i{width:7px;height:7px;border-radius:99px;background:var(--lime);}
-  .lp-compare-new h4{margin:0 0 12px;font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.5px;}
+  .lp-compare-new h3{margin:0 0 12px;font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.5px;}
   .lp-compare-new .lp-mock-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
   .lp-compare-new .lp-mock-chips span{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);font-size:11px;font-weight:700;}
   .lp-compare-new .lp-mock-tag{position:absolute;top:18px;right:18px;font-size:11px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.75);background:rgba(255,255,255,.08);padding:6px 12px;border-radius:99px;}
@@ -249,7 +251,7 @@
   .lp-journey-track::before{content:"";position:absolute;top:19px;left:4%;right:4%;height:2px;background:var(--light-border);}
   .lp-journey-step{position:relative;text-align:center;padding:0 6px;}
   .lp-journey-dot{position:relative;z-index:2;width:40px;height:40px;margin:0 auto 18px;border-radius:99px;background:var(--light-card);border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.06);}
-  .lp-journey-step h4{margin:0 0 8px;font-size:14.5px;font-weight:800;color:var(--light-text);}
+  .lp-journey-step h3{margin:0 0 8px;font-size:14.5px;font-weight:800;color:var(--light-text);}
   .lp-journey-step p{margin:0;font-size:12.5px;color:var(--light-muted);line-height:1.55;}
   @media (max-width:860px){
     .lp-journey-track{display:flex;overflow-x:auto;gap:0;padding-bottom:14px;scroll-snap-type:x proximity;}
@@ -418,20 +420,20 @@
     </div>
     <div class="lp-persona-panels reveal delay-1">
       <div class="lp-persona-panel active" data-persona-panel="trades">
-        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h4>You're buried under nearby competitors.</h4><p>Customers search 'near me' and find three other companies before they ever see yours.</p></div>
-        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h4>Ranking for the searches that book jobs.</h4><p>Local SEO and service-area pages built to put you ahead of nearby competitors in maps and search.</p></div>
+        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h3>You're buried under nearby competitors.</h3><p>Customers search 'near me' and find three other companies before they ever see yours.</p></div>
+        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h3>Ranking for the searches that book jobs.</h3><p>Local SEO and service-area pages built to put you ahead of nearby competitors in maps and search.</p></div>
       </div>
       <div class="lp-persona-panel" data-persona-panel="health">
-        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h4>Patients can't find you for the services you offer.</h4><p>Your website ranks for your name, but not for the treatments and conditions people actually search.</p></div>
-        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h4>Visible for the treatments patients search.</h4><p>Service-specific pages and content structured around real patient search terms, not just your brand name.</p></div>
+        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h3>Patients can't find you for the services you offer.</h3><p>Your website ranks for your name, but not for the treatments and conditions people actually search.</p></div>
+        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h3>Visible for the treatments patients search.</h3><p>Service-specific pages and content structured around real patient search terms, not just your brand name.</p></div>
       </div>
       <div class="lp-persona-panel" data-persona-panel="pro">
-        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h4>High-value searches go to bigger firms.</h4><p>Larger competitors dominate search results for the exact terms your ideal clients are typing.</p></div>
-        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h4>Competing for the searches that matter most.</h4><p>Targeted content and authority-building SEO aimed at the specific searches your ideal clients use.</p></div>
+        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h3>High-value searches go to bigger firms.</h3><p>Larger competitors dominate search results for the exact terms your ideal clients are typing.</p></div>
+        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h3>Competing for the searches that matter most.</h3><p>Targeted content and authority-building SEO aimed at the specific searches your ideal clients use.</p></div>
       </div>
       <div class="lp-persona-panel" data-persona-panel="retail">
-        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h4>Foot traffic depends on being found first.</h4><p>Maps and local search results decide who gets the visit, and right now it isn't you.</p></div>
-        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h4>Winning the map pack and local search.</h4><p>Google Business Profile optimization and local content built to drive real foot traffic.</p></div>
+        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h3>Foot traffic depends on being found first.</h3><p>Maps and local search results decide who gets the visit, and right now it isn't you.</p></div>
+        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h3>Winning the map pack and local search.</h3><p>Google Business Profile optimization and local content built to drive real foot traffic.</p></div>
       </div>
     </div>
   </div>
@@ -455,7 +457,7 @@
       <div class="lp-compare-pane lp-compare-new" data-compare-new>
         <span class="lp-mock-tag">After</span>
         <span class="lp-mock-badge"><i></i>Now Ranking &amp; Booking</span>
-        <h4>Ranking on page one for the terms that matter.</h4>
+        <h3>Ranking on page one for the terms that matter.</h3>
         <div class="lp-mock-chips">
           <span>Local SEO</span>
           <span>On-Page SEO</span>
@@ -476,10 +478,10 @@
   </div>
   <div class="container">
     <div class="lp-journey-track reveal delay-1">
-      <div class="lp-journey-step"><div class="lp-journey-dot">1</div><h4>Audit</h4><p>We review your current rankings, technical health, content, and local search presence.</p></div>
-      <div class="lp-journey-step"><div class="lp-journey-dot">2</div><h4>Strategy</h4><p>We prioritize target pages, keyword themes, and the highest-impact fixes first.</p></div>
-      <div class="lp-journey-step"><div class="lp-journey-dot">3</div><h4>Optimization</h4><p>We implement on-page, technical, and local SEO improvements across the site.</p></div>
-      <div class="lp-journey-step"><div class="lp-journey-dot">4</div><h4>Growth</h4><p>We track rankings and traffic, then adjust content and structure to keep momentum.</p></div>
+      <div class="lp-journey-step"><div class="lp-journey-dot">1</div><h3>Audit</h3><p>We review your current rankings, technical health, content, and local search presence.</p></div>
+      <div class="lp-journey-step"><div class="lp-journey-dot">2</div><h3>Strategy</h3><p>We prioritize target pages, keyword themes, and the highest-impact fixes first.</p></div>
+      <div class="lp-journey-step"><div class="lp-journey-dot">3</div><h3>Optimization</h3><p>We implement on-page, technical, and local SEO improvements across the site.</p></div>
+      <div class="lp-journey-step"><div class="lp-journey-dot">4</div><h3>Growth</h3><p>We track rankings and traffic, then adjust content and structure to keep momentum.</p></div>
     </div>
   </div>
 </section>
@@ -690,7 +692,7 @@
   </div>
   <div class="container footer-bottom">
     <span>© 2026 Ovia Tech. All rights reserved.</span>
-    <span>Built for secure, scalable global delivery.</span>
+    <span class="footer-contact"><span>1881 Brunswick St, Halifax, NS B3J 3L8, Canada</span><a href="tel:+17824465923">+1 782 446 5923</a></span>
   </div>
 </footer>
 

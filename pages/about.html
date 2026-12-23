@@ -22,7 +22,9 @@
  <meta name="twitter:description" content="Ovia Tech helps USA and Canada businesses build high-converting websites, SaaS products, mobile apps, SEO systems, and AI automations." />
  <link rel="preconnect" href="https://fonts.googleapis.com" />
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
- <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+ <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" />
+ <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+ <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
  <link rel="stylesheet" href="/src/styles.css" />
 
  <style>
@@ -41,7 +43,7 @@
   .ab-slide{position:absolute;inset:0;opacity:0;transform:translateY(28px) scale(.98);pointer-events:none;transition:opacity .65s cubic-bezier(.34,1.56,.64,1),transform .65s cubic-bezier(.34,1.56,.64,1);}
   .ab-slide.is-active{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;position:relative;}
   .ab-slide-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center;}
-  .ab-slide h1{max-width:680px;margin:0;font-size:clamp(38px,5vw,58px);font-weight:900;line-height:1.05;letter-spacing:-1.3px;color:var(--white);}
+  .ab-slide h1,.ab-slide h2{max-width:680px;margin:0;font-size:clamp(38px,5vw,58px);font-weight:900;line-height:1.05;letter-spacing:-1.3px;color:var(--white);}
   .ab-slide p{margin:20px 0 0;max-width:560px;font-size:clamp(15.5px,1.5vw,18px);line-height:1.75;color:rgba(232,242,255,.8);}
   .ab-stat-badge{justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:200px;height:200px;border-radius:50%;background:rgba(13,22,44,.55);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);box-shadow:0 24px 60px rgba(0,0,0,.4);}
   .ab-stat-badge strong{font-size:clamp(30px,3.2vw,40px);font-weight:900;color:transparent;background:linear-gradient(120deg,#fb923c,var(--blue) 55%,var(--violet));background-clip:text;-webkit-background-clip:text;}
@@ -108,7 +110,7 @@
  <div class="ab-slide-grid">
  <div>
  <p class="eyebrow">Global by design</p>
- <h1>One remote-first team, serving ambitious companies in 3 countries.</h1>
+ <h2>One remote-first team, serving ambitious companies in 3 countries.</h2>
  <p>USA, Canada, UK, Australia, and beyond, we deliver premium digital work without compromise, wherever your business operates.</p>
  </div>
  <div class="ab-stat-badge"><strong>3</strong><span>Countries Served</span></div>
@@ -119,10 +121,10 @@
  <div class="ab-slide-grid">
  <div>
  <p class="eyebrow">Strategy before pixels</p>
- <h1>We start with your business goals. The screens come after.</h1>
+ <h2>We start with your business goals. The screens come after.</h2>
  <p>Every engagement begins with discovery, positioning, and growth strategy, so design and code serve a clear commercial outcome from day one.</p>
  </div>
- <div class="ab-stat-badge"><strong>100%</strong><span>Client Satisfaction</span></div>
+ <div class="ab-stat-badge"><strong>50+</strong><span>Projects Delivered</span></div>
  </div>
  </div>
 
@@ -130,7 +132,7 @@
  <div class="ab-slide-grid">
  <div>
  <p class="eyebrow">No outsourcing. No handoffs.</p>
- <h1>One accountable team, from first strategy call to long-term growth.</h1>
+ <h2>One accountable team, from first strategy call to long-term growth.</h2>
  <p>Founder-led oversight keeps quality, security, and communication consistent at every stage, before, during, and after launch.</p>
  </div>
  <div class="ab-stat-badge"><strong>24/7</strong><span>Support &amp; Maintenance</span></div>
@@ -371,7 +373,7 @@
   </div>
   <div class="container footer-bottom">
     <span>© 2026 Ovia Tech. All rights reserved.</span>
-    <span>Built for secure, scalable global delivery.</span>
+    <span class="footer-contact"><span>1881 Brunswick St, Halifax, NS B3J 3L8, Canada</span><a href="tel:+17824465923">+1 782 446 5923</a></span>
   </div>
 </footer>
 

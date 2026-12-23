@@ -25,7 +25,9 @@
  <meta name="twitter:description" content="Custom web design for Halifax businesses that need a modern, credible website built to convert visitors into leads." />
  <link rel="preconnect" href="https://fonts.googleapis.com" />
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
- <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+ <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" />
+ <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+ <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
  <link rel="stylesheet" href="/src/styles.css" />
  <script type="application/ld+json">
 {
@@ -208,7 +210,7 @@
   .lp-persona-panel .lp-pain{padding-right:24px;border-right:1px solid var(--light-border);}
   .lp-persona-panel .lp-win{padding-left:4px;}
   .lp-persona-tag{display:inline-block;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:var(--blue);margin-bottom:12px;}
-  .lp-persona-panel h4{margin:0 0 10px;font-size:19px;font-weight:800;color:var(--light-text);}
+  .lp-persona-panel h3{margin:0 0 10px;font-size:19px;font-weight:800;color:var(--light-text);}
   .lp-persona-panel p{margin:0;color:var(--light-muted);font-size:15px;line-height:1.7;}
   @media (max-width:720px){
     .lp-persona-panel{padding:30px;}
@@ -232,7 +234,7 @@
   .lp-compare-new{background:linear-gradient(150deg,#0d1530,#141b33 60%,#1a1440);color:#fff;clip-path:inset(0 0 0 50%);transition:clip-path 60ms linear;}
   .lp-compare-new .lp-mock-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;margin-bottom:16px;width:fit-content;}
   .lp-compare-new .lp-mock-badge i{width:7px;height:7px;border-radius:99px;background:var(--lime);}
-  .lp-compare-new h4{margin:0 0 12px;font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.5px;}
+  .lp-compare-new h3{margin:0 0 12px;font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.5px;}
   .lp-compare-new .lp-mock-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
   .lp-compare-new .lp-mock-chips span{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);font-size:11px;font-weight:700;}
   .lp-compare-new .lp-mock-tag{position:absolute;top:18px;right:18px;font-size:11px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.75);background:rgba(255,255,255,.08);padding:6px 12px;border-radius:99px;}
@@ -249,7 +251,7 @@
   .lp-journey-track::before{content:"";position:absolute;top:19px;left:4%;right:4%;height:2px;background:var(--light-border);}
   .lp-journey-step{position:relative;text-align:center;padding:0 6px;}
   .lp-journey-dot{position:relative;z-index:2;width:40px;height:40px;margin:0 auto 18px;border-radius:99px;background:var(--light-card);border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.06);}
-  .lp-journey-step h4{margin:0 0 8px;font-size:14.5px;font-weight:800;color:var(--light-text);}
+  .lp-journey-step h3{margin:0 0 8px;font-size:14.5px;font-weight:800;color:var(--light-text);}
   .lp-journey-step p{margin:0;font-size:12.5px;color:var(--light-muted);line-height:1.55;}
   @media (max-width:860px){
     .lp-journey-track{display:flex;overflow-x:auto;gap:0;padding-bottom:14px;scroll-snap-type:x proximity;}
@@ -418,20 +420,20 @@
     </div>
     <div class="lp-persona-panels reveal delay-1">
       <div class="lp-persona-panel active" data-persona-panel="trades">
-        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h4>Quote requests stall on a dated site.</h4><p>Visitors can't tell what you offer or your service area, so they call a competitor with a clearer website instead.</p></div>
-        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h4>Clear services, clear area, one-tap quote.</h4><p>Service pages, coverage maps, and a quote form built to turn a Google search into a booked estimate.</p></div>
+        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h3>Quote requests stall on a dated site.</h3><p>Visitors can't tell what you offer or your service area, so they call a competitor with a clearer website instead.</p></div>
+        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h3>Clear services, clear area, one-tap quote.</h3><p>Service pages, coverage maps, and a quote form built to turn a Google search into a booked estimate.</p></div>
       </div>
       <div class="lp-persona-panel" data-persona-panel="health">
-        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h4>Booking friction loses new patients.</h4><p>No clear way to book, ask a question, or see your team before someone decides where to go.</p></div>
-        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h4>Booking-friendly pages patients trust.</h4><p>Clean service breakdowns, team bios, and a frictionless path from visitor to booked appointment.</p></div>
+        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h3>Booking friction loses new patients.</h3><p>No clear way to book, ask a question, or see your team before someone decides where to go.</p></div>
+        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h3>Booking-friendly pages patients trust.</h3><p>Clean service breakdowns, team bios, and a frictionless path from visitor to booked appointment.</p></div>
       </div>
       <div class="lp-persona-panel" data-persona-panel="pro">
-        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h4>The site undersells your credibility.</h4><p>Clients research firms online before ever calling, and a thin website makes an established practice look uncertain.</p></div>
-        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h4>A digital presence that matches your reputation.</h4><p>Clear service structure, proof, and credentials placed exactly where Halifax clients look for reassurance.</p></div>
+        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h3>The site undersells your credibility.</h3><p>Clients research firms online before ever calling, and a thin website makes an established practice look uncertain.</p></div>
+        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h3>A digital presence that matches your reputation.</h3><p>Clear service structure, proof, and credentials placed exactly where Halifax clients look for reassurance.</p></div>
       </div>
       <div class="lp-persona-panel" data-persona-panel="retail">
-        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h4>Visitors can't picture the experience.</h4><p>Menus, hours, and photos are scattered or missing, so browsers leave without ever walking in the door.</p></div>
-        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h4>A site that sells the experience first.</h4><p>Visual, mobile-first layouts built for the way people research a visit on their phone.</p></div>
+        <div class="lp-pain"><span class="lp-persona-tag">The pain</span><h3>Visitors can't picture the experience.</h3><p>Menus, hours, and photos are scattered or missing, so browsers leave without ever walking in the door.</p></div>
+        <div class="lp-win"><span class="lp-persona-tag">What changes</span><h3>A site that sells the experience first.</h3><p>Visual, mobile-first layouts built for the way people research a visit on their phone.</p></div>
       </div>
     </div>
   </div>
@@ -455,7 +457,7 @@
       <div class="lp-compare-pane lp-compare-new" data-compare-new>
         <span class="lp-mock-tag">After</span>
         <span class="lp-mock-badge"><i></i>Now Ranking &amp; Booking</span>
-        <h4>Turn visitors into booked consultations.</h4>
+        <h3>Turn visitors into booked consultations.</h3>
         <div class="lp-mock-chips">
           <span>AI Chat</span>
           <span>Online Booking</span>
@@ -476,10 +478,10 @@
   </div>
   <div class="container">
     <div class="lp-journey-track reveal delay-1">
-      <div class="lp-journey-step"><div class="lp-journey-dot">1</div><h4>Discover</h4><p>Local SEO and clean site structure get your business found first in Halifax search.</p></div>
-      <div class="lp-journey-step"><div class="lp-journey-dot">2</div><h4>Evaluate</h4><p>Clear service pages, proof, and photos help visitors decide you're the right choice.</p></div>
-      <div class="lp-journey-step"><div class="lp-journey-dot">3</div><h4>Contact</h4><p>Low-friction forms, click-to-call, and live chat make reaching out effortless.</p></div>
-      <div class="lp-journey-step"><div class="lp-journey-dot">4</div><h4>Book</h4><p>Confirmation flows and follow-up keep new inquiries from going cold.</p></div>
+      <div class="lp-journey-step"><div class="lp-journey-dot">1</div><h3>Discover</h3><p>Local SEO and clean site structure get your business found first in Halifax search.</p></div>
+      <div class="lp-journey-step"><div class="lp-journey-dot">2</div><h3>Evaluate</h3><p>Clear service pages, proof, and photos help visitors decide you're the right choice.</p></div>
+      <div class="lp-journey-step"><div class="lp-journey-dot">3</div><h3>Contact</h3><p>Low-friction forms, click-to-call, and live chat make reaching out effortless.</p></div>
+      <div class="lp-journey-step"><div class="lp-journey-dot">4</div><h3>Book</h3><p>Confirmation flows and follow-up keep new inquiries from going cold.</p></div>
     </div>
   </div>
 </section>
@@ -690,7 +692,7 @@
   </div>
   <div class="container footer-bottom">
     <span>© 2026 Ovia Tech. All rights reserved.</span>
-    <span>Built for secure, scalable global delivery.</span>
+    <span class="footer-contact"><span>1881 Brunswick St, Halifax, NS B3J 3L8, Canada</span><a href="tel:+17824465923">+1 782 446 5923</a></span>
   </div>
 </footer>
 

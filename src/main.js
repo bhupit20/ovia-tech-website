@@ -1,8 +1,13 @@
 /* ============================================================
-   CHATBOT
+   CHATBOT — loaded after first paint so it is not unused startup JS
    ============================================================ */
-import "./chatbot.js";
-import { saveLeadToSupabase } from "./supabase-leads.js";
+const loadChatbot = () => import("./chatbot.js");
+if ("requestIdleCallback" in window) {
+  window.requestIdleCallback(() => { loadChatbot(); }, { timeout: 2500 });
+} else {
+  window.addEventListener("load", () => { loadChatbot(); }, { once: true });
+}
+import { enquiryErrorMessage, submitEnquiry, trackGenerateLead } from "./enquiry.js";
 
 /* ============================================================
    CURSOR FOLLOWING DOT
@@ -543,7 +548,7 @@ if (estimator) {
 }
 
 /* ============================================================
-   CONTACT FORM — saves to Supabase first, then falls back to hosting endpoint
+   CONTACT FORM — the site endpoint decides success or failure
    ============================================================ */
 document.querySelectorAll("[data-contact-form]").forEach((contactForm) => {
   contactForm.addEventListener("submit", async (e) => {
@@ -573,26 +578,13 @@ document.querySelectorAll("[data-contact-form]").forEach((contactForm) => {
     let ok = false;
 
     try {
-      await saveLeadToSupabase({
-        ...payload,
-        source: "contact_form",
-      });
-      notifyContactByEmail(payload);
-      ok = true;
+      ok = await submitEnquiry("/api/send-contact", payload);
     } catch (err) {
-      console.error("Supabase contact save failed:", err);
-
-      try {
-        const res = await fetch("/api/send-contact", {
-          method:  "POST",
-          headers: { "Content-Type": "application/json" },
-          body:    JSON.stringify(payload),
-        });
-        ok = res.ok;
-      } catch {
-        ok = false;
-      }
+      console.error("Contact enquiry failed:", err);
+      ok = false;
     }
+
+    if (ok) trackGenerateLead("contact_form");
 
     // Status message
     const status = document.createElement("p");
@@ -608,9 +600,11 @@ document.querySelectorAll("[data-contact-form]").forEach((contactForm) => {
         ? "background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;"
         : "background:#fef2f2;color:#991b1b;border:1px solid #fecaca;"}
     `;
-    status.textContent = ok
-      ? "✓ Message sent! We'll get back to you within 24 hours."
-      : "✗ Something went wrong. Please email us directly at allen@oviatech.com";
+    if (ok) {
+      status.textContent = "✓ Message sent! We'll get back to you within 24 hours.";
+    } else {
+      status.innerHTML = `✗ ${enquiryErrorMessage()} <a href="mailto:allen@oviatech.com">Email allen@oviatech.com</a>`;
+    }
 
     btn.insertAdjacentElement("afterend", status);
 
@@ -621,16 +615,6 @@ document.querySelectorAll("[data-contact-form]").forEach((contactForm) => {
     if (ok) contactForm.reset();
   });
 });
-
-function notifyContactByEmail(payload) {
-  fetch("/api/send-contact", {
-    method:  "POST",
-    headers: { "Content-Type": "application/json" },
-    body:    JSON.stringify(payload),
-  }).catch((err) => {
-    console.error("Contact email notification failed:", err);
-  });
-}
 
 /* ============================================================
    CONSULTATION MODAL
@@ -729,26 +713,13 @@ if (consultationModal) {
     let ok = false;
 
     try {
-      await saveLeadToSupabase({
-        ...payload,
-        source: "consultation_modal",
-      });
-      notifyContactByEmail(payload);
-      ok = true;
+      ok = await submitEnquiry("/api/send-contact", payload);
     } catch (err) {
-      console.error("Consultation save failed:", err);
-
-      try {
-        const res = await fetch("/api/send-contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        ok = res.ok;
-      } catch {
-        ok = false;
-      }
+      console.error("Consultation enquiry failed:", err);
+      ok = false;
     }
+
+    if (ok) trackGenerateLead("consultation_modal");
 
     if (btn) {
       btn.disabled = false;
@@ -762,6 +733,6 @@ if (consultationModal) {
       return;
     }
 
-    setConsultationStatus("Something went wrong. Please email us directly at oviatech.ca@gmail.com", "error");
+    setConsultationStatus(enquiryErrorMessage(), "error");
   });
 }
