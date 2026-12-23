@@ -1,5 +1,5 @@
 import "./chatbot.css";
-import { saveLeadToSupabase } from "./supabase-leads.js";
+import { enquiryErrorMessage, submitEnquiry, trackGenerateLead } from "./enquiry.js";
 
 /* ============================================================
    CONFIGURATION
@@ -437,7 +437,7 @@ function isValidEmail(e) {
 }
 
 /* ============================================================
-   SUBMIT LEAD — saves to Supabase first, then falls back to hosting endpoint
+   SUBMIT LEAD — the site endpoint decides success or failure
    ============================================================ */
 async function submitLead() {
   const { name, email, phone, project } = lead;
@@ -447,65 +447,29 @@ async function submitLead() {
   );
 
   try {
-    await saveLeadToSupabase({
-      source: "chatbot",
-      name,
-      email,
-      phone,
-      project,
-      message: project,
-    });
+    const ok = await submitEnquiry(CFG.emailEndpoint, { name, email, phone, project });
+    if (!ok) {
+      state = S.CHAT;
+      botReply(
+        `${enquiryErrorMessage()} Include your project details.`,
+        { chips: ["Send an email", "Try again"] }
+      );
+      return;
+    }
 
-    notifyLeadByEmail({ name, email, phone, project });
-
+    trackGenerateLead("chatbot");
     botReply(
       `Thank you, **${name}**! 🎉 Your details were sent to the Ovia Tech team.\n\nWe'll reach out to **${email}** within 24 hours with a tailored recommendation.\n\nAnything else I can help with?`,
       { chips: ["Services", "Pricing", "Our process"] }
     );
   } catch (err) {
-    console.error("Supabase lead save failed:", err);
-
-    try {
-      const res = await fetch(CFG.emailEndpoint, {
-      method:  "POST",
-      headers: { "Content-Type": "application/json" },
-      body:    JSON.stringify({ name, email, phone, project }),
-      });
-
-      if (!res.ok) {
-        const fallbackErr = await res.json().catch(() => ({}));
-        console.error("Lead fallback failed:", fallbackErr);
-        state = S.CHAT;
-        botReply(
-          "I could not send this automatically from the website. Please email us directly at **allen@oviatech.com** and include your project details.",
-          { chips: ["Send an email", "Try again"] }
-        );
-        return;
-      }
-
-      botReply(
-        `Thank you, **${name}**! 🎉 Your details were sent to the Ovia Tech team.\n\nWe'll reach out to **${email}** within 24 hours with a tailored recommendation.\n\nAnything else I can help with?`,
-        { chips: ["Services", "Pricing", "Our process"] }
-      );
-    } catch (fallbackErr) {
-      console.error("Lead send error:", fallbackErr);
-      state = S.CHAT;
-      botReply(
-        "I could not reach the website email service. Please email us directly at **allen@oviatech.com** and include your project details.",
-        { chips: ["Send an email", "Try again"] }
-      );
-    }
+    console.error("Lead send error:", err);
+    state = S.CHAT;
+    botReply(
+      `${enquiryErrorMessage()} Include your project details.`,
+      { chips: ["Send an email", "Try again"] }
+    );
   }
-}
-
-function notifyLeadByEmail(payload) {
-  fetch(CFG.emailEndpoint, {
-    method:  "POST",
-    headers: { "Content-Type": "application/json" },
-    body:    JSON.stringify(payload),
-  }).catch((err) => {
-    console.error("Lead email notification failed:", err);
-  });
 }
 
 function mailtoFallback(name, email, phone, project) {

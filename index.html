@@ -22,12 +22,16 @@
  <link rel="canonical" href="https://oviatech.com/" />
  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
  <meta property="og:url" content="https://oviatech.com/" />
+ <meta property="og:image" content="https://oviatech.com/assets/ovia-tech-logo.png" />
  <meta name="twitter:card" content="summary_large_image" />
+ <meta name="twitter:image" content="https://oviatech.com/assets/ovia-tech-logo.png" />
  <meta name="twitter:title" content="Ovia Tech | Website Design &amp; Web Development Agency USA &amp; Canada" />
  <meta name="twitter:description" content="Ovia Tech builds high-converting websites, ecommerce stores, SaaS products, mobile apps, AI automations, and SEO growth systems for USA and Canada businesses." />
  <link rel="preconnect" href="https://fonts.googleapis.com" />
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
- <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+ <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" />
+ <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+ <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
  <link rel="stylesheet" href="/src/styles.css" />
  <script type="application/ld+json">
  {
@@ -40,6 +44,10 @@
       "url": "https://oviatech.com/",
       "email": "allen@oviatech.com",
       "telephone": "+1 782 446 5923",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://oviatech.com/assets/ovia-tech-logo.png"
+      },
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "1881 Brunswick St",
@@ -98,6 +106,10 @@
         "postalCode": "B3J 3L8",
         "addressCountry": "CA"
       },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://oviatech.com/assets/ovia-tech-logo.png"
+      },
       "priceRange": "Custom",
       "areaServed": [
         "Halifax",
@@ -117,78 +129,11 @@
         "AI automation",
         "SEO and digital marketing"
       ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5",
-        "reviewCount": "3"
-      },
-      "review": [
-        {
-          "@id": "https://oviatech.com/#review-sarah-m"
-        },
-        {
-          "@id": "https://oviatech.com/#review-james-r"
-        },
-        {
-          "@id": "https://oviatech.com/#review-daniel-k"
-        }
-      ],
       "sameAs": [
         "https://www.linkedin.com/company/ovia-tech/",
         "https://www.instagram.com/oviatech.ca",
         "https://www.facebook.com/oviatech"
       ]
-    },
-    {
-      "@type": "Review",
-      "@id": "https://oviatech.com/#review-sarah-m",
-      "itemReviewed": {
-        "@id": "https://oviatech.com/#professional-service"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Sarah M."
-      },
-      "reviewBody": "Ovia Tech gave our company a polished digital presence and a much clearer path for generating qualified project inquiries. The team understood our market from day one."
-    },
-    {
-      "@type": "Review",
-      "@id": "https://oviatech.com/#review-james-r",
-      "itemReviewed": {
-        "@id": "https://oviatech.com/#professional-service"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "James R."
-      },
-      "reviewBody": "The team understood our SaaS idea quickly, shaped the MVP scope, and delivered a product roadmap we could confidently invest in. Exactly what we needed."
-    },
-    {
-      "@type": "Review",
-      "@id": "https://oviatech.com/#review-daniel-k",
-      "itemReviewed": {
-        "@id": "https://oviatech.com/#professional-service"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Daniel K."
-      },
-      "reviewBody": "The process felt premium and organized from day one. We finally have a website that matches the quality of our business and positions us for international clients."
     }
   ]
 }
@@ -234,10 +179,6 @@
 
  <!-- Copy -->
  <div class="hero-copy reveal">
- <div class="hero-badge" aria-label="Award badge">
- <span class="hero-badge-dot" aria-hidden="true">★</span>
- Top-Rated Global Software Agency
- </div>
  <p class="eyebrow">Website design &amp; web development agency for USA and Canada</p>
  <h1>High-Converting Website Design for <span>Growing Businesses.</span></h1>
  <p class="hero-text">Ovia Tech builds small business websites, custom web applications, ecommerce stores, SaaS products, and SEO-ready lead generation systems for companies in the USA and Canada, with clear scope, fast delivery, and one accountable technical partner from strategy to launch.</p>
@@ -276,14 +217,6 @@
  <div class="metric-stat reveal delay-1">
  <strong data-count="3">3</strong>
  <span>Countries Served</span>
- </div>
- <div class="metric-stat reveal delay-2">
- <strong data-count="100">100%</strong>
- <span>Client Satisfaction</span>
- </div>
- <div class="metric-stat reveal delay-3">
- <strong>5★</strong>
- <span>Average Rating</span>
  </div>
  </div>
  </div>
@@ -668,7 +601,7 @@
   </div>
   <div class="container footer-bottom">
     <span>© 2026 Ovia Tech. All rights reserved.</span>
-    <span>Built for secure, scalable global delivery.</span>
+    <span class="footer-contact"><span>1881 Brunswick St, Halifax, NS B3J 3L8, Canada</span><a href="tel:+17824465923">+1 782 446 5923</a></span>
   </div>
 </footer>
 
