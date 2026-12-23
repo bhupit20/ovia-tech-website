@@ -6423,3 +6423,17 @@ img.tech-logo-large {
     width: 100%;
   }
 }
+
+/* Featured med spa case study cards */
+.featured-case-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.featured-case-card {
+  width: min(460px, 100%);
+}
+
+.work-thumb .blog-card-image {
+  height: 100%;
+}

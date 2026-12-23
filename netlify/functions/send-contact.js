@@ -1,4 +1,5 @@
 const nodemailer = require("nodemailer");
+const { deliverEnquiry } = require("./mail-recipients");
 
 const SMTP = {
   host: "mail.smtp2go.com",
@@ -102,14 +103,17 @@ exports.handler = async (event) => {
     const transporter = nodemailer.createTransport(SMTP);
     await transporter.verify();
 
-    await transporter.sendMail({
-      from:    `"Ovia Tech Website" <allen@oviatech.com>`,
-      to:      ADMIN_EMAIL,
-      replyTo: email || ADMIN_EMAIL,
-      subject: `New Inquiry from ${name} — Ovia Tech`,
-      text,
-      html,
-    });
+    await deliverEnquiry(
+      (message) => transporter.sendMail(message),
+      {
+        from:    `"Ovia Tech Website" <allen@oviatech.com>`,
+        replyTo: email || ADMIN_EMAIL,
+        subject: `New Inquiry from ${name} — Ovia Tech`,
+        text,
+        html,
+      },
+      ADMIN_EMAIL,
+    );
 
     return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) };
   } catch (err) {
