@@ -1,4 +1,5 @@
 const nodemailer = require("nodemailer");
+const { deliverEnquiry } = require("./mail-recipients");
 
 const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
 
@@ -126,14 +127,17 @@ exports.handler = async (event) => {
     // Verify SMTP connection before sending
     await transporter.verify();
     console.log("SMTP connection verified OK");
-    await transporter.sendMail({
-      from:    SMTP_FROM,
-      to:      ADMIN_EMAIL,
-      replyTo: email,
-      subject: `New Lead from Ovia Tech Chatbot — ${name}`,
-      text,
-      html,
-    });
+    await deliverEnquiry(
+      (message) => transporter.sendMail(message),
+      {
+        from:    SMTP_FROM,
+        replyTo: email,
+        subject: `New Lead from Ovia Tech Chatbot — ${name}`,
+        text,
+        html,
+      },
+      ADMIN_EMAIL,
+    );
 
     return {
       statusCode: 200,

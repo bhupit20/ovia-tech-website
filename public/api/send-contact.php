@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/mail-delivery.php';
+
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Headers: Content-Type');
@@ -44,7 +46,6 @@ if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-$recipients = ['oviatech.ca@gmail.com', 'bhupindersinght20@gmail.com'];
 $from = 'Ovia Tech Leads <leads@oviatech.com>';
 $subject = 'New Inquiry from ' . $name . ' - Ovia Tech';
 
@@ -94,9 +95,8 @@ $text = "New Contact Form Submission - Ovia Tech\n\n"
 $replyTo = $email !== '' ? sanitize_header($name) . ' <' . $email . '>' : 'Ovia Tech <no-reply@oviatech.com>';
 save_submission('contact', $payload);
 
-$sent = send_resend_email([
+$sent = ovia_deliver_enquiry([
     'from' => $from,
-    'to' => $recipients,
     'reply_to' => $replyTo,
     'subject' => $subject,
     'html' => $html,
@@ -220,6 +220,7 @@ function send_apps_script_email(array $payload): ?array {
             'html' => $payload['html'],
             'text' => $payload['text'],
             'replyTo' => $payload['reply_to'],
+            'to' => $payload['to'] ?? ovia_all_recipients(),
         ]),
         CURLOPT_TIMEOUT => 20,
     ]);
